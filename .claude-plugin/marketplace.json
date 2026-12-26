@@ -6,7 +6,7 @@
     {
       "name": "parlaytix",
       "source": "./parlaytix",
-      "description": "The prediction market for tickets. Find fan tickets, start a purchase or request you confirm on ParlayTix, set up Scout watches, research prediction markets and draft Group Wagers."
+      "description": "The prediction market for tickets. Find fan tickets, price picks and open the ticket on ParlayTix, set up Scout watches, research prediction markets and draft Group Wagers."
     }
   ]
 }

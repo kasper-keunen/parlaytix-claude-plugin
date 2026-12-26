@@ -1,35 +1,31 @@
 ---
 name: using-parlaytix
-description: Use when someone wants ParlayTix fan tickets (find, buy, sell, request or gift), a Scout watch, prediction-market odds or research, their saved positions or plans, or a Group Wager with friends.
+description: Use when someone wants ParlayTix fan ticket prices, requests or their tickets, a Scout watch, prediction-market odds or research, their saved positions, or a Group Wager with friends.
 ---
 
 # Using ParlayTix
 
-ParlayTix is the prediction market for tickets. A fan ticket becomes a real ticket when its condition hits, such as the fan's team reaching the final. The `parlaytix` tools read and prepare; the fan confirms anything that moves money or ownership on ParlayTix, signed into the same account.
+A fan ticket is a seat with one to three picks. Every pick must hit to win. A miss loses the payment. Use the `parlaytix` tools to read prices and status. Fans pay, claim or give tickets on ParlayTix in their own account.
 
 ## Every job
 
-- **Handoff.** A tool that prepares a purchase, listing, request, cancellation, gift or paid watch step returns a link (`confirmUrl`, `paymentUrl`, `roomUrl` or a `handoff`). Give the fan that exact link and say what they will confirm there. The call itself moves no money and changes no ownership.
-- **Receipt.** Say paid, owned, listed, filled, refunded or delivered only from the matching read's receipt or final state. Prepared, pending, submitted and confirming are in progress; report them as in progress.
-- **Exact identity.** Pass IDs, listing versions, outcome IDs and cursors whole, exactly as returned. After a timeout or unclear response, retry with the same `idempotencyKey` or `intentId` and the same terms.
+- **Handoff.** Share the returned link unchanged. Explain what happens there. A link does not reserve a seat or confirm payment.
+- **Receipt.** Say paid, owned, listed, filled, refunded or delivered only from the matching read's receipt or final state. Prepared, pending, submitted and confirming are in progress.
+- **Exact identity.** Use IDs and cursors exactly as returned. If a write is uncertain, check the existing operation before retrying with the same identity and terms.
 - **Coverage.** Carry partial-coverage, stale-price and warning fields into the answer. A provider error or partial page is unknown, separate from a completed empty search.
 - **Permissions.** Each job has its own consent, and one never implies another. When a tool refuses for a missing permission, call `get_connection_permissions` and point the fan to [AI agents](https://parlaytix.xyz/account?tab=agents) to allow it.
 - **Words.** Say fan ticket, listing price and watch. Keep claim, collateral and other internal field names out of the answer.
 
 ## Jobs
 
-**Buy a fan ticket.** `search_ticket_listings` (or `search_ticket_events` to find the event) → `get_ticket_asset` for the condition, listing price and price freshness → once the fan picks, `create_ticket_checkout` with that listing's current ID and version → give them `confirmUrl` → `get_ticket_checkout` until its receipt is completed. Before they confirm, state the deal: the payment is upfront and at risk if the condition misses; a hit gets the real ticket, claimed from the card and delivered by email. On `LISTING_CHANGED`, re-read the card and get a fresh yes on the new terms.
+**Find and price a fan ticket.** Start with `list_fan_ticket_events`. Follow `hasMore` for more events. A starter has a price and a `link`. For custom picks, use `list_fan_ticket_games` with that `eventKey` and `level`, then `price_fan_ticket` with the selected `gameId` and `resultId` pairs. With a price, give the picks, the full win, loss and refund terms and the returned `link`. Prices can change until payment. For `sold_out`, offer the alternatives in `near`. For `unavailable`, give the reason. Never estimate a price.
 
-**Sell a card.** `list_my_ticket_assets` → `prepare_ticket_listing` → `confirmUrl` → `get_ticket_asset` shows the live listing once the fan confirms.
+**Name a price.** For another NBA or NFL game, use `search_ticket_events` with `purpose="watch"` and the XP result's `eventId` in `https://parlaytix.xyz/requests/new?event=<eventId>`. If no event is selected, share [Name your price](https://parlaytix.xyz/requests/new). The fan pays on that page. If no seat is found by the displayed deadline, the buyer gets a full refund.
 
-**Request a ticket.** `search_ticket_events` for the target → `search_request_questions` for the exact condition and `outcomeId` → `get_request_board` or `get_request_demand` for context → `prepare_ticket_request` → handoff → `list_my_ticket_requests` for deposit, fill and refund state.
+**My tickets.** Use `list_my_fan_tickets` and `get_fan_ticket` with `fanTicketId`. Report the actual status, picks and next step. Distinguish a listing (`forSale`) from a sale (`sold`). Use `refundCents` for the refund, which may be less than `priceCents` after a resale. Use `seatBy` for a pending seat and `claimBy` for a claim. Link to `pageUrl` for actions. Only offer to take a request back when `next` is `take_back`. Keep hidden prices private and never request a gift code.
 
-**Gift a card.** Only when the fan asks to give or accept a specific card. The gift link and code are credentials: show them to the sender alone, in this conversation.
+**Scout watch.** A watch looks for tickets to one event inside the fan's limits. Restate the terms (event, quantity, cap, deadline, condition, approval mode) and get a yes before `create_scout_intent`. Use `activate_scout_intent` on a draft the fan wants to start. Read saved status, decisions and pending approvals with `get_scout_intent`. Submit the fan’s decision with `respond_to_scout_intent_approval`. When either action returns `paymentUrl`, send the fan there to pay before reporting success. Saved decisions alone prove neither live monitoring nor delivery.
 
-**Scout watch.** A watch looks for tickets to one event inside the fan's limits. Restate the terms (event, quantity, cap, deadline, condition, approval mode) and get a yes before `create_scout_intent`; `activate_scout_intent` starts it. `get_scout_intent` shows saved status, decisions and any pending approval, answered with `respond_to_scout_intent_approval`. These reads show saved state, not whether the watch is checking right now, and a saved decision is not ticket delivery.
+**Prediction markets.** `search_prediction_markets` → `get_prediction_market_odds` or `research_prediction_market` for one exact market. Pass the returned `provider` and `marketId` intact and map the source label to `YES` or `NO` for `outcome`. Report odds with their source time and say when current data is unavailable. Describe the evidence and leave the decision to the fan. These tools place no trades. Use `list_prediction_positions` for saved positions. Their values may have changed.
 
-**Prediction markets.** `search_prediction_markets` → `get_prediction_market_odds` or `research_prediction_market` for one exact market. Pass the returned `provider` and `marketId` intact and choose the `outcome` using its source label. Report odds with their source time and say when current data is unavailable. Describe the evidence and leave the decision to the fan; these tools place no trades. Saved positions and plans are stored records, not live valuations.
-
-**Group Wager.** An honor bet between friends: stakes are symbolic and ParlayTix holds no money. `create_group_wager_draft` and `update_group_wager_draft` shape the terms; agreeing, inviting, voting and the outcome all happen in the room at `roomUrl`.
-
-Tools not named here, such as packs and splits, carry their rules in their own descriptions. Pack authoring is for company operators.
+**Group Wager.** Friends agree to symbolic stakes and ParlayTix holds no money. `create_group_wager_draft` and `update_group_wager_draft` shape the terms. Agreeing, inviting, voting and the outcome all happen in the room at `roomUrl`.

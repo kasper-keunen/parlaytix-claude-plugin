@@ -1,6 +1,6 @@
 # ParlayTix for Claude
 
-The prediction market for tickets, inside Claude Code. Ask Claude to find fan tickets, start a purchase or request, set up a Scout watch, look up prediction-market odds or draft a Group Wager with friends.
+The prediction market for tickets, inside Claude Code. Ask Claude to find fan tickets, price your picks, check your tickets, set up a Scout watch, look up prediction-market odds or draft a Group Wager with friends.
 
 ## Install
 
@@ -15,8 +15,8 @@ Then run `/mcp`, choose `parlaytix` and sign in with your ParlayTix account.
 
 ## How it works
 
-- Claude reads and prepares. You confirm anything that moves money or a ticket on ParlayTix, signed into the same account; Claude gives you the link.
-- A fan ticket's payment is upfront and at risk if its condition misses. A hit gets the real ticket, claimed from the card and delivered by email.
+- Claude gives you a link to review your ticket and pay on ParlayTix. A quote holds no seat.
+- You pay upfront. Every pick must hit to win the seat. A miss loses your payment. If we cannot get a seat by the deadline on your ticket, you get a full refund.
 - Each kind of access has its own permission. Manage them under [AI agents](https://parlaytix.xyz/account?tab=agents) in your account.
 
 ## Requirements
