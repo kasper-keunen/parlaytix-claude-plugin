@@ -5,7 +5,7 @@ description: Use when someone wants ParlayTix fan ticket prices, requests or the
 
 # Using ParlayTix
 
-A fan ticket is a seat with one to three picks. Every pick must hit to win. A miss loses the payment. Use the `parlaytix` tools to read prices and status. Fans pay, claim or give tickets on ParlayTix in their own account.
+A fan ticket is a seat with one to three picks. Every pick must hit to win. A miss loses the payment. For a starter or a custom ticket on sale, no seat within 24 hours means a full refund. A request has its own deadline. Use the `parlaytix` tools to read prices and status. Fans pay, claim or give tickets on ParlayTix in their own account.
 
 ## Every job
 
@@ -22,9 +22,9 @@ A fan ticket is a seat with one to three picks. Every pick must hit to win. A mi
 
 **Name a price.** For another NBA or NFL game, use `search_ticket_events` with `purpose="watch"` and the XP result's `eventId` in `https://parlaytix.xyz/requests/new?event=<eventId>`. If no event is selected, share [Name your price](https://parlaytix.xyz/requests/new). The fan pays on that page. If no seat is found by the displayed deadline, the buyer gets a full refund.
 
-**My tickets.** Use `list_my_fan_tickets` and `get_fan_ticket` with `fanTicketId`. Report the actual status, picks and next step. Distinguish a listing (`forSale`) from a sale (`sold`). Use `refundCents` for the refund, which may be less than `priceCents` after a resale. Use `seatBy` for a pending seat and `claimBy` for a claim. Link to `pageUrl` for actions. Only offer to take a request back when `next` is `take_back`. Keep hidden prices private and never request a gift code.
+**My tickets.** Use `list_my_fan_tickets` and `get_fan_ticket` with `fanTicketId`. Report the actual status, picks and next step. Distinguish a listing (`forSale`) from a sale (`sold`). The seller receives `sold.getsCents`. Use `refundCents` for the refund, which may be less than `priceCents` after a resale. Use `seatBy` for the refund deadline and `claimBy` for a claim. Only `request: true` identifies a waiting request. Link to `pageUrl` for actions. Only offer to take a request back when `next` is `take_back`. Keep hidden prices private and never request a gift code.
 
-**Scout watch.** A watch looks for tickets to one event inside the fan's limits. Restate the terms (event, quantity, cap, deadline, condition, approval mode) and get a yes before `create_scout_intent`. Use `activate_scout_intent` on a draft the fan wants to start. Read saved status, decisions and pending approvals with `get_scout_intent`. Submit the fan’s decision with `respond_to_scout_intent_approval`. When either action returns `paymentUrl`, send the fan there to pay before reporting success. Saved decisions alone prove neither live monitoring nor delivery.
+**Scout watch.** A watch looks for tickets to one event inside the fan's limits. Restate the terms (event, quantity, cap, deadline, condition, approval mode) and get a yes before `create_scout_intent`. Use `activate_scout_intent` on a draft the fan wants to start. Read saved status, decisions and pending approvals with `get_scout_intent`. Submit the fan’s decision with `respond_to_scout_intent_approval`. For any Scout write that returns `payment.paymentUrl`, including creation with activation, give the fan that link to pay before reporting success. Saved decisions alone prove neither live monitoring nor delivery.
 
 **Prediction markets.** `search_prediction_markets` → `get_prediction_market_odds` or `research_prediction_market` for one exact market. Pass the returned `provider` and `marketId` intact and map the source label to `YES` or `NO` for `outcome`. Report odds with their source time and say when current data is unavailable. Describe the evidence and leave the decision to the fan. These tools place no trades. Use `list_prediction_positions` for saved positions. Their values may have changed.
 
