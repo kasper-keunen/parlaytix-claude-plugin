@@ -16,7 +16,8 @@ Then run `/mcp`, choose `parlaytix` and sign in with your ParlayTix account.
 ## How it works
 
 - Claude gives you a link to review your ticket and pay on ParlayTix. A quote holds no seat.
-- You pay upfront. Every pick must hit to win the seat. A miss loses your payment. If we cannot get a seat by the deadline on your ticket, you get a full refund.
+- You pay upfront. Every pick must hit to win the seat. A miss loses your payment. We have up to 24 hours to buy the seat. If we miss that deadline, you get all your money back unless you've already won. Winners keep the right to the seat.
+- A paid request needs a match first. You can take it back while you still hold it and it hasn't matched. If it doesn't match by the displayed deadline, you get all your money back.
 - Each kind of access has its own permission. Manage them under [AI agents](https://parlaytix.xyz/account?tab=agents) in your account.
 
 ## Requirements
